@@ -1,0 +1,41 @@
+[project]
+name = "kavach-workspace"
+version = "0.1.0"
+description = "KAVACH — Open-Source Quantum-Readiness & Agentic Pentest Platform"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12"
+
+[tool.uv.workspace]
+members = [
+    "apps/api",
+    "apps/worker",
+    "apps/cli",
+    "libs/kavach-core",
+    "libs/kavach-policy",
+    "libs/kavach-cbom",
+    "libs/kavach-scoring",
+    "libs/kavach-scanners",
+    "libs/kavach-agents",
+    "libs/kavach-remediation",
+    "libs/kavach-reporting",
+    "sdks/python",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "C4", "SIM", "RUF"]
+ignore = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["libs", "apps", "tests"]
