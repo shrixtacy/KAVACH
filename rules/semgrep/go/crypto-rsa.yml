@@ -1,0 +1,11 @@
+rules:
+  - id: kavach.go.rsa-keygen
+    languages: [go]
+    severity: WARNING
+    message: Go RSA keygen detected — plan migration to crypto/mlkem + ML-DSA.
+    pattern: rsa.GenerateKey(...)
+    metadata:
+      kavach:
+        algorithm: rsa
+        quantum_status: vulnerable
+        cwe: [CWE-327]

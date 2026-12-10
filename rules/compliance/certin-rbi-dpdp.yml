@@ -1,0 +1,8 @@
+framework: CERT-In / RBI / DPDP
+controls:
+  - id: CERTIN-TLS
+    title: Enforce TLS 1.3 and track cryptographic inventory (CBOM)
+    finding_types: [crypto, misconfig]
+  - id: DPDP-SECRECY
+    title: Protect long-lived personal data against Harvest-Now-Decrypt-Later (HNDL)
+    finding_types: [crypto, secret]

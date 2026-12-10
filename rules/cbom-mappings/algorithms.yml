@@ -1,0 +1,33 @@
+algorithms:
+  - id: rsa
+    family: asymmetric
+    quantum_status: vulnerable
+    replacement: [ml-kem, ml-dsa]
+  - id: ecdsa
+    family: asymmetric
+    quantum_status: vulnerable
+    replacement: [ml-dsa, slh-dsa]
+  - id: ecdh
+    family: asymmetric
+    quantum_status: vulnerable
+    replacement: [ml-kem, hybrid-x25519-mlkem768]
+  - id: aes-128
+    family: symmetric
+    quantum_status: weakened
+    replacement: [aes-256]
+  - id: aes-256
+    family: symmetric
+    quantum_status: safe
+  - id: sha-1
+    family: hash
+    quantum_status: broken_classically
+    replacement: [sha-256, sha3-256]
+  - id: ml-kem-768
+    family: kem
+    quantum_status: safe
+  - id: ml-dsa-65
+    family: signature
+    quantum_status: safe
+  - id: x25519mlkem768
+    family: kem-hybrid
+    quantum_status: safe_hybrid

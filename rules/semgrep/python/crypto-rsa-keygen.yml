@@ -1,0 +1,28 @@
+rules:
+  - id: kavach.python.rsa-keygen
+    languages: [python]
+    severity: WARNING
+    message: RSA key generation detected — quantum-vulnerable (Shor). Plan migration to ML-KEM/ML-DSA or hybrid.
+    pattern-either:
+      - pattern: rsa.generate_private_key(...)
+      - pattern: RSA.generate(...)
+    metadata:
+      kavach:
+        algorithm: rsa
+        quantum_status: vulnerable
+        replacement: [ml-kem, ml-dsa]
+        cwe: [CWE-327]
+
+  - id: kavach.python.weak-hash
+    languages: [python]
+    severity: ERROR
+    message: MD5 or SHA-1 is classically broken. Replace with SHA-256 or SHA3-256.
+    pattern-either:
+      - pattern: hashlib.md5(...)
+      - pattern: hashlib.sha1(...)
+    metadata:
+      kavach:
+        algorithm: sha-1
+        quantum_status: broken_classically
+        replacement: [sha-256, sha3-256]
+        cwe: [CWE-328]

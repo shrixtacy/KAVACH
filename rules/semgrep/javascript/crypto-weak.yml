@@ -1,0 +1,13 @@
+rules:
+  - id: kavach.js.weak-crypto
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Classical asymmetric or weak hash detected; plan PQC migration.
+    pattern-either:
+      - pattern: crypto.createHash("md5")
+      - pattern: crypto.createHash("sha1")
+      - pattern: crypto.generateKeyPairSync("rsa", ...)
+    metadata:
+      kavach:
+        quantum_status: vulnerable
+        cwe: [CWE-327]

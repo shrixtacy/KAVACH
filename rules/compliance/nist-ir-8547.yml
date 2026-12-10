@@ -1,0 +1,10 @@
+framework: NIST IR 8547
+controls:
+  - id: NIST-PQC-KEM
+    title: Transition quantum-vulnerable key establishment (RSA/ECDH) to ML-KEM / Hybrid
+    target_year: 2030
+    finding_types: [crypto]
+  - id: NIST-PQC-SIG
+    title: Transition quantum-vulnerable signatures (RSA/ECDSA) to ML-DSA / SLH-DSA
+    target_year: 2035
+    finding_types: [crypto]

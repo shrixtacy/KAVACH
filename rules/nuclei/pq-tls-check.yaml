@@ -1,0 +1,9 @@
+id: kavach-pq-tls-check
+info:
+  name: Hybrid Post-Quantum TLS Support Check
+  author: kavach
+  severity: info
+  tags: tls,pqc,kavach
+ssl:
+  - address: "{{Host}}:{{Port}}"
+    min_version: tls13
