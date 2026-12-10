@@ -1,0 +1,12 @@
+api:
+  - changed-files:
+      - any-glob-to-any-file: ["apps/api/**"]
+web:
+  - changed-files:
+      - any-glob-to-any-file: ["apps/web/**"]
+rust:
+  - changed-files:
+      - any-glob-to-any-file: ["services/pq-gateway/**"]
+rules:
+  - changed-files:
+      - any-glob-to-any-file: ["rules/**"]

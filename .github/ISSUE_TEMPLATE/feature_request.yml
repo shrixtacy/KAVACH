@@ -1,0 +1,10 @@
+name: Feature Request
+description: Suggest a new capability for KAVACH
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Feature description
+    validations:
+      required: true

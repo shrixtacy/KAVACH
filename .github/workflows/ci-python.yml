@@ -1,0 +1,26 @@
+name: CI Python
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/api/**", "apps/worker/**", "apps/cli/**", "libs/**", "sdks/python/**", "pyproject.toml"]
+  pull_request:
+    paths: ["apps/api/**", "apps/worker/**", "apps/cli/**", "libs/**", "sdks/python/**", "pyproject.toml"]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install workspace
+        run: uv sync --all-packages --dev
+      - name: Ruff lint
+        run: uv run ruff check .
+      - name: Mypy typecheck
+        run: uv run mypy libs apps
+      - name: Pytest
+        run: uv run pytest -v

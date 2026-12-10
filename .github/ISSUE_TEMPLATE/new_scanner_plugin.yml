@@ -1,0 +1,16 @@
+name: New Scanner Plugin
+description: Propose a new scanner plugin or detection rule
+labels: ["scanner", "good first issue"]
+body:
+  - type: input
+    id: scanner-name
+    attributes:
+      label: Scanner or Rule Name
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Target & Detection Details
+    validations:
+      required: true

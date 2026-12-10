@@ -1,0 +1,20 @@
+name: CI Rust
+
+on:
+  push:
+    branches: [main]
+    paths: ["services/pq-gateway/**", "Cargo.toml"]
+  pull_request:
+    paths: ["services/pq-gateway/**", "Cargo.toml"]
+
+jobs:
+  test-and-clippy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --workspace -- -D warnings
+      - run: cargo test --workspace
