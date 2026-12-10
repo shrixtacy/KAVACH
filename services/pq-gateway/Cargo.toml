@@ -1,0 +1,20 @@
+[package]
+name = "pq-gateway"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "KAVACH hybrid-PQC (X25519MLKEM768) TLS terminating reverse proxy sidecar"
+
+[dependencies]
+tokio = { version = "1.41", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_yaml = "0.9"
+anyhow = "1.0"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "std", "tls12"] }
+tokio-rustls = "0.26"
+hyper = { version = "1.5", features = ["server", "http1", "http2"] }
+hyper-util = { version = "0.1", features = ["tokio", "client-legacy", "http1"] }
+http-body-util = "0.1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
