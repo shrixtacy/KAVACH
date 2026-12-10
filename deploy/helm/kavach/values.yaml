@@ -1,0 +1,10 @@
+replicaCount: 1
+api:
+  image: ghcr.io/shrixtacy/kavach-api:0.1.0
+  port: 8000
+worker:
+  image: ghcr.io/shrixtacy/kavach-worker:0.1.0
+  runtimeClassName: gvisor
+web:
+  image: ghcr.io/shrixtacy/kavach-web:0.1.0
+  port: 3000
