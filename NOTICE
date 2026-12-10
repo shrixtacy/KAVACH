@@ -1,0 +1,6 @@
+KAVACH
+Copyright 2026 KAVACH Contributors
+
+This product includes software developed by the KAVACH open-source project.
+Standards referenced: NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA),
+NIST IR 8547, CycloneDX 1.6, OWASP ASVS, SARIF 2.1.0.
