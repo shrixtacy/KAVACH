@@ -1,0 +1,20 @@
+[project]
+name = "kavach-worker"
+version = "0.1.0"
+description = "KAVACH Arq worker orchestrator and sandboxed scan runners"
+requires-python = ">=3.12"
+dependencies = [
+    "arq>=0.26.1",
+    "kavach-core",
+    "kavach-policy",
+    "kavach-scanners",
+    "kavach-agents",
+    "kavach-scoring",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kavach_worker"]
