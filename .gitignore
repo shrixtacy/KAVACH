@@ -32,6 +32,7 @@ Cargo.lock
 .env.*.local
 *.pem
 *.key
+*.db
 
 # IDE & OS
 .vscode/
