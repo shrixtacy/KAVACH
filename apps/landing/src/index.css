@@ -1,0 +1,227 @@
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,500,700,400,900,300&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cabinet Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cabinet Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --color-lc-dark: #02040a;
+  --color-lc-light: #f8f9fa;
+  --color-lc-blue: #2563eb;
+  --color-lc-blue-glow: rgba(37, 99, 235, 0.5);
+}
+
+body {
+  background-color: var(--color-lc-dark);
+  color: #ededed;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #1e40af #02040a;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #02040a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e40af; /* Tailwind blue-800 */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb; /* Tailwind blue-600 */
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* --- Light/Dark Theme Overrides --- */
+:root {
+  --bg-app: #02040a;
+  --bg-card: #0d1117;
+  --bg-header: #161b22;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+}
+
+html[data-theme="light"] {
+  --bg-app: #ebedf0; /* elegant off-white/light grey */
+  --bg-card: #f3f4f6; /* beautiful light-grey card */
+  --bg-header: #e5e7eb; /* header background for cards/terminal */
+  --text-primary: #02040a; /* bold dark text */
+  --text-secondary: #374151; /* gray-700 description text */
+}
+
+/* Base Body Override */
+html[data-theme="light"] body {
+  background-color: var(--bg-app) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Custom Scrollbar Override for Light Mode */
+html[data-theme="light"] {
+  scrollbar-color: #2563eb #ebedf0;
+}
+html[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #ebedf0;
+}
+html[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+html[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Color Inversions and Overrides */
+html[data-theme="light"] .bg-\[\#02040a\] {
+  background-color: var(--bg-app) !important;
+}
+html[data-theme="light"] .bg-\[\#02040a\]\/80 {
+  background-color: rgba(235, 237, 240, 0.8) !important;
+}
+html[data-theme="light"] .bg-\[\#02040a\]\/95 {
+  background-color: rgba(235, 237, 240, 0.95) !important;
+}
+html[data-theme="light"] .bg-\[\#0d1117\] {
+  background-color: var(--bg-card) !important;
+}
+html[data-theme="light"] .bg-\[\#161b22\] {
+  background-color: var(--bg-header) !important;
+}
+html[data-theme="light"] .bg-\[\#0a0f1c\] {
+  background-color: #f0f2f5 !important;
+}
+html[data-theme="light"] .bg-\[\#111827\] {
+  background-color: #f3f4f6 !important;
+}
+
+/* Border Overrides */
+html[data-theme="light"] .border-white\/20,
+html[data-theme="light"] .border-white\/10 {
+  border-color: rgba(0, 0, 0, 0.15) !important;
+}
+html[data-theme="light"] .border-white\/5 {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+html[data-theme="light"] .bg-white\/20 {
+  background-color: rgba(0, 0, 0, 0.15) !important;
+}
+html[data-theme="light"] .bg-white\/10 {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+}
+html[data-theme="light"] .border-x {
+  border-color: rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Button & Action Inversions */
+html[data-theme="light"] .bg-white {
+  background-color: #02040a !important;
+  color: #ffffff !important;
+}
+html[data-theme="light"] .text-black {
+  color: #ffffff !important;
+}
+
+/* Primary Text Overrides */
+html[data-theme="light"] .text-white {
+  color: var(--text-primary) !important;
+}
+html[data-theme="light"] .text-gray-100,
+html[data-theme="light"] .text-gray-200,
+html[data-theme="light"] .text-gray-300,
+html[data-theme="light"] .text-gray-400 {
+  color: var(--text-secondary) !important;
+}
+
+/* Exceptions: Preserve light text inside dark badges, buttons, etc. */
+html[data-theme="light"] .bg-blue-600 .text-white,
+html[data-theme="light"] .bg-purple-600 .text-white,
+html[data-theme="light"] .bg-\[\#2563eb\] .text-white,
+html[data-theme="light"] .bg-[#2563eb] .text-white,
+html[data-theme="light"] .bg-gradient-to-br .text-white,
+html[data-theme="light"] .text-white:has(svg),
+html[data-theme="light"] svg.text-white,
+html[data-theme="light"] .bg-gradient-to-br * {
+  color: #ffffff !important;
+}
+html[data-theme="light"] .bg-white\/5 {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+html[data-theme="light"] .bg-white\/5:hover {
+  background-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Text Gradients in Light Mode */
+html[data-theme="light"] .text-gradient {
+  background-image: linear-gradient(90deg, #02040a, #4b5563) !important;
+}
+
+/* Giant background text in Footer */
+html[data-theme="light"] .text-white\/5 {
+  color: rgba(0, 0, 0, 0.04) !important;
+}
+
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(90deg, #ffffff, #a1a1aa);
+}
+
+.glow-line {
+  position: relative;
+}
+.glow-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, #2563eb, transparent);
+  box-shadow: 0 0 20px 2px #2563eb;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+  display: flex;
+  width: max-content;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
