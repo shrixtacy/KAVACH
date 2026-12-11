@@ -64,13 +64,13 @@ export function Hero({ theme = 'dark' }: { theme?: 'dark' | 'light' }) {
           />
         </div>
 
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-medium tracking-tight leading-[1.15] mb-6">
-          Quantum-Readiness &amp; <br />
-          <span className="text-gradient">Agentic Pentest Armor</span>
+        <h1 className="text-3xl sm:text-5xl md:text-5xl font-display font-medium tracking-tight leading-[1.15] mb-6">
+          Kryptographic Agility &amp; Vulnerability <br />
+          <span className="text-gradient">Assessment for Cyber Hardening</span>
         </h1>
 
         <p className="text-gray-400 text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-10">
-          Scan any domain, repo, or app to get a Quantum Readiness Score, a CycloneDX 1.6 CBOM, and agent-validated vulnerabilities—then auto-fix via PRs or our hybrid-PQC gateway.
+          Quantum-safe authentication (KAVACH Shield) + continuous scanning &amp; agentic pentesting (KAVACH Scan) — hybrid ML-DSA/ML-KEM tokens, DPoP sessions, adaptive risk, and CycloneDX 1.6 CBOMs.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4">

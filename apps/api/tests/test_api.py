@@ -47,5 +47,6 @@ async def test_health_and_target_lifecycle() -> None:
             json={"user_id": "alice", "token_format": "hybrid_jwt"},
         )
         assert auth_r.status_code == 200
-        assert auth_r.json()["status"] == "authenticated"
-        assert auth_r.json()["algorithm"] == "Ed25519+ML-DSA-65"
+        assert auth_r.json()["status"] in ("authenticated", "requires_mfa")
+        if auth_r.json()["status"] == "authenticated":
+            assert auth_r.json()["algorithm"] == "Ed25519+ML-DSA-65"

@@ -18,6 +18,7 @@ import { API_URL, LANDING_URL } from "@/lib/api-client";
 
 const NAV_ITEMS = [
   { href: "/overview", label: "Live Scan & Overview", icon: Activity },
+  { href: "/shield", label: "Shield Auth & Risk", icon: Shield },
   { href: "/targets", label: "Targets & Verify", icon: Crosshair },
   { href: "/findings", label: "Findings", icon: ShieldAlert },
   { href: "/cbom", label: "CycloneDX CBOM", icon: Layers },

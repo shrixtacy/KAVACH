@@ -15,14 +15,14 @@ const features = [
   },
   {
     id: 'agnostic',
-    title: 'Agentic Pentest',
-    description: 'KAVACH runs a deterministic Recon → Planner → Executor → Validator → Chainer graph. LLMs propose hypotheses; ScopeGuard and policy-gated executors validate exploitability.',
+    title: 'KAVACH Shield Auth',
+    description: 'Quantum-safe authentication with ML-DSA-65 + Ed25519 hybrid tokens, compact opaque tokens, DPoP device binding, Passkeys (PQ-ready roadmap), OPAQUE aPAKE, and adaptive risk.',
     points: [
-      'Zero shell access — strict tool allowlist only',
-      'Secret & PII redaction before any LLM call',
-      'Automated attack-chain graphs over risk nodes'
+      'Drop-in Shield SDK: 5 lines in FastAPI, Node, Go, or Next.js',
+      'Refresh token rotation with instant family-wide reuse revocation',
+      'Scan-tightened risk policy: open vulns auto-harden auth'
     ],
-    linkText: 'View Agent Console',
+    linkText: 'Open Shield Console',
     icon: <Shield className="w-5 h-5 text-blue-400" />,
   },
   {
@@ -128,14 +128,12 @@ function MockUI({ activeFeature }: { activeFeature: string }) {
                 <span className="text-gray-500">redaction.py</span>
               </div>
               <div className="text-gray-400 flex flex-col gap-2 leading-relaxed">
-                <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: 0.1}}><span className="text-pink-400">from</span> kavach_agents <span className="text-pink-400">import</span> PentestOrchestrator</motion.div>
-                <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: 0.2}}><span className="text-pink-400">from</span> kavach_policy <span className="text-pink-400">import</span> ScopeGuard, ScopePolicy</motion.div>
+                <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: 0.1}}><span className="text-pink-400">from</span> kavach_crypto <span className="text-pink-400">import</span> Shield</motion.div>
+                <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: 0.2}}>shield = Shield(api_key=<span className="text-green-400">"kv_live_..."</span>, policy=<span className="text-green-400">"hybrid-preferred"</span>)</motion.div>
                 <br/>
-                <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: 0.3}}>guard = ScopeGuard(ScopePolicy(allowed_hosts={'{'}target{'}'}))</motion.div>
-                <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: 0.4}}>orch = PentestOrchestrator(PolicyGatedExecutor(guard))</motion.div>
-                <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: 0.5}}>state = <span className="text-pink-400">await</span> orch.run(PentestState(target_host=target))</motion.div>
-                <br/>
-                <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: 0.6}} className="text-green-400"># Validated findings + attack chains · 0 safety violations</motion.div>
+                <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: 0.3}}>result = shield.authenticate(creds, device=request.device)</motion.div>
+                <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: 0.4}}><span className="text-pink-400">if</span> result.requires_mfa: <span className="text-pink-400">return</span> result.challenge()</motion.div>
+                <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: 0.5}}><span className="text-pink-400">return</span> result.session_token <span className="text-gray-500"># PQ-hybrid + DPoP</span></motion.div>
               </div>
             </motion.div>
           )}
