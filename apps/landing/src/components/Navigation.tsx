@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Shield, Menu, X, Sun, Moon } from 'lucide-react';
 
-const CONSOLE_URL = import.meta.env.VITE_CONSOLE_URL || 'http://localhost:3002';
+const CONSOLE_URL = import.meta.env.VITE_CONSOLE_URL || 'http://localhost:3003';
 const API_DOCS_URL = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/docs` : 'http://127.0.0.1:8000/docs';
 
 export function TopBanner() {
