@@ -1,0 +1,17 @@
+[project]
+name = "kavach-shield"
+version = "0.1.0"
+description = "KAVACH Shield — Quantum-safe auth, MFA suite, DPoP sessions, PQ envelope encryption, and adaptive risk engine"
+requires-python = ">=3.12"
+dependencies = [
+    "kavach-core",
+    "kavach-policy",
+    "httpx>=0.27.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kavach_shield"]
