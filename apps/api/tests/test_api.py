@@ -34,3 +34,18 @@ async def test_health_and_target_lifecycle() -> None:
         )
         assert rem.status_code == 200
         assert "X25519MLKEM768" in rem.json()["config"]
+
+        key_r = await client.post(
+            "/api/v1/shield/api-keys",
+            json={"name": "test-app", "policy": "hybrid-preferred"},
+        )
+        assert key_r.status_code == 200
+        assert key_r.json()["api_key"].startswith("kv_live_")
+
+        auth_r = await client.post(
+            "/api/v1/shield/authenticate",
+            json={"user_id": "alice", "token_format": "hybrid_jwt"},
+        )
+        assert auth_r.status_code == 200
+        assert auth_r.json()["status"] == "authenticated"
+        assert auth_r.json()["algorithm"] == "Ed25519+ML-DSA-65"

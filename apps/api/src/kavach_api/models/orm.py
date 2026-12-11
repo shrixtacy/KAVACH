@@ -123,3 +123,38 @@ class RemediationORM(Base):
     kind: Mapped[str] = mapped_column(String(64), nullable=False)
     pr_url: Mapped[str | None] = mapped_column(Text, nullable=True)
     status: Mapped[str] = mapped_column(String(32), default="draft")
+
+
+class ShieldApiKeyORM(Base):
+    __tablename__ = "shield_api_keys"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid_str)
+    tenant_id: Mapped[str] = mapped_column(String(36), nullable=False, index=True)
+    name: Mapped[str] = mapped_column(String(128), nullable=False)
+    key_prefix: Mapped[str] = mapped_column(String(24), nullable=False)
+    hashed_key: Mapped[str] = mapped_column(String(128), nullable=False)
+    policy: Mapped[str] = mapped_column(String(32), default="hybrid-preferred")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class ShieldSessionORM(Base):
+    __tablename__ = "shield_sessions"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid_str)
+    tenant_id: Mapped[str] = mapped_column(String(36), nullable=False, index=True)
+    user_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    family_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    token_format: Mapped[str] = mapped_column(String(32), default="hybrid_jwt")
+    dpop_jkt: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    status: Mapped[str] = mapped_column(String(32), default="active")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class RiskEventORM(Base):
+    __tablename__ = "risk_events"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid_str)
+    tenant_id: Mapped[str] = mapped_column(String(36), nullable=False, index=True)
+    user_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    score: Mapped[int] = mapped_column(nullable=False)
+    decision: Mapped[str] = mapped_column(String(32), nullable=False)
+    scan_tightened: Mapped[bool] = mapped_column(Boolean, default=False)
+    reasons: Mapped[list[str]] = mapped_column(JSONType, default=list)
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

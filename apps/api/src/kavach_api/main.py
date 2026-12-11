@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from kavach_api.config import settings
 from kavach_api.db import Base, engine
-from kavach_api.routers import auth, health, scans, targets
+from kavach_api.routers import auth, health, scans, shield, targets
 
 
 @asynccontextmanager
@@ -38,3 +38,4 @@ app.include_router(health.router)
 app.include_router(auth.router)
 app.include_router(targets.router)
 app.include_router(scans.router)
+app.include_router(shield.router)

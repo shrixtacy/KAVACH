@@ -19,6 +19,7 @@ dependencies = [
     "kavach-scanners",
     "kavach-remediation",
     "kavach-reporting",
+    "kavach-shield",
 ]
 
 [build-system]
