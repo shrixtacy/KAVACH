@@ -1,8 +1,34 @@
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,500,700,400,900,300&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-app: #02040a;
+  --bg-card: #0d1117;
+  --bg-header: #161b22;
+}
+
 body {
-  background-color: #090d16;
-  color: #f8fafc;
+  background-color: var(--bg-app);
+  color: #ededed;
+  font-family: "Cabinet Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #02040a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e40af;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
 }

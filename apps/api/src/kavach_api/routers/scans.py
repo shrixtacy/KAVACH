@@ -50,6 +50,30 @@ router = APIRouter(prefix="/api/v1", tags=["scans"])
 _registry = ScannerRegistry()
 
 
+@router.get("/scans", response_model=list[ScanResponse])
+async def list_scans(
+    user: CurrentUser = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> list[ScanResponse]:
+    res = await db.execute(
+        select(ScanORM)
+        .where(ScanORM.tenant_id == user.tenant_id)
+        .order_by(ScanORM.started_at.desc())
+    )
+    return [
+        ScanResponse(
+            id=s.id,
+            target_id=s.target_id,
+            kind=s.kind,
+            mode=s.mode,
+            status=s.status,
+            started_at=s.started_at,
+            finished_at=s.finished_at,
+        )
+        for s in res.scalars().all()
+    ]
+
+
 @router.post("/scans", response_model=ScanResponse, status_code=201)
 async def create_scan(
     payload: ScanCreate,

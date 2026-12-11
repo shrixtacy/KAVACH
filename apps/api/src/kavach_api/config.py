@@ -11,7 +11,12 @@ class Settings(BaseSettings):
     database_url: str = "sqlite+aiosqlite:///./kavach.db"
     redis_url: str = "redis://localhost:6379/0"
     secret_key: str = "dev-insecure-change-me"
-    cors_origins: list[str] = ["http://localhost:3000"]
+    cors_origins: list[str] = [
+        "http://localhost:3000",
+        "http://localhost:3001",
+        "http://127.0.0.1:3000",
+        "http://127.0.0.1:3001",
+    ]
 
 
 settings = Settings()
