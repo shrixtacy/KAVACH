@@ -12,6 +12,8 @@ from typing import Any
 
 import yaml
 
+from kavach_crypto.shield import AuthResult, Shield
+
 
 @dataclass(frozen=True)
 class CryptoPolicyConfig:
