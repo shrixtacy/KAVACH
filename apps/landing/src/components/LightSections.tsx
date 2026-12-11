@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { ScrollReveal } from './ScrollReveal';
 
-const CONSOLE_URL = import.meta.env.VITE_CONSOLE_URL || 'http://localhost:3001';
+const CONSOLE_URL = import.meta.env.VITE_CONSOLE_URL || 'http://localhost:3002';
 
 export function Frameworks() {
   const stacks = [

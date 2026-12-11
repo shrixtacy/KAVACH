@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { ArrowUpRight, Search, Shield, Zap, Layers, Terminal } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
-const CONSOLE_URL = import.meta.env.VITE_CONSOLE_URL || 'http://localhost:3001';
+const CONSOLE_URL = import.meta.env.VITE_CONSOLE_URL || 'http://localhost:3002';
 
 const features = [
   {

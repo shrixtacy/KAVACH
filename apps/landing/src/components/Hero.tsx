@@ -2,7 +2,7 @@ import React from 'react';
 import TechText from './TechText';
 import GhostFibers from './GhostFibers';
 
-const CONSOLE_URL = import.meta.env.VITE_CONSOLE_URL || 'http://localhost:3001';
+const CONSOLE_URL = import.meta.env.VITE_CONSOLE_URL || 'http://localhost:3002';
 
 export function Hero({ theme = 'dark' }: { theme?: 'dark' | 'light' }) {
   const isLight = theme === 'light';
